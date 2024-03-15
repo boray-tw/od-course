@@ -20,6 +20,8 @@
 \let\oldnorm\norm
 \def\norm{\@ifstar{\oldnorm}{\oldnorm*}}
 \makeatother
+% vector shortcuts
+\newcommand{\sbmatrix}[1]{\begin{bmatrix}#1\end{bmatrix}}%
 % math operators
 % reference: https://tex.stackexchange.com/a/95726
 \newcommand{\R}{\ensuremath{\mathbb{R}}} % read numbers
@@ -31,6 +33,7 @@
 \newcommand{\clist}[1]{\ensuremath{{#1}_1,\, \ldots,\, {#1}_n}}%
 \newcommand{\clistj}[2]{\ensuremath{{#1}_1,\, \ldots,\, {#1}_{#2}}}%
 \newcommand{\clistij}[3]{\ensuremath{{#1}_{#2},\, \ldots,\, {#1}_{#3}}}%% restore \leq and \geq to non-slant versions
+\newcommand{\ul}[1]{\underline{#1}}%
 % reference: https://math.dartmouth.edu/news-resources/computing/resources_general/symbols-letter.pdf
 \renewcommand{\leq}{\varleq}%
 \renewcommand{\geq}{\vargeq}%

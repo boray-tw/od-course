@@ -9,4 +9,49 @@
 
 \section{Week 9 (2023-04-11)}
 
+\subsection{Example}
+Example of gradient descent with Armijo's inexact step length.
+
+\textbf{Question}:
+\begin{align*}
+  \text{Minimize }   & f(x_1,\, x_2) = x_1^2 + x_2^2 + 1 \\
+  \text{Start from } & \ul{x}_1 = \begin{bmatrix}
+                                    1 \\ 1
+                                  \end{bmatrix}
+\end{align*}
+
+\textbf{Solution}:
+\[
+  \nabla f = \sbmatrix{2 x_1 \\ 2 x_2}
+\]
+\[
+  \ul{s}_1 = - \nabla f_1 = - \nabla f |_{\ul{x} = \ul{x}_1} = \sbmatrix{-2 \\ -2}
+\]
+\[
+  \text{Minimize } f(\ul{x_1} + \lambda \ul{s}_1)
+  = f \left( \sbmatrix{1 \\ 1} + \sbmatrix{-2 \lambda \\ -2 \lambda} \right)
+  = 8 \lambda ^ 2 - 8 \lambda + 3
+\]
+\[
+  f'(\lambda)
+  = 16 \lambda - 8
+\]
+Near $\lambda = 0$, $f(\lambda)$ is approximated by
+\[
+  f(0) + \lambda f'(0)
+  = 3 - 8 \lambda
+\]
+
+\[
+  \text{Define } F(\lambda) = f(0) + \lambda \epsilon f'(0) | _ {\epsilon = 0.2}
+  = 3 + 0.2 (-8) \lambda
+\] +
+
+Starting from an arbitrary $\lambda$, saying $lambda_1 = 1$, we have
+\[f (\lambda_1 = 1) = 8 - 8 + 3 = 3\]
+\[F(\lambda_1 = 1) = 3 - 1.6 = 1.4\]
+\[f(\lambda_1) > F(\lambda_1)\]
+\[\lambda_2 = \frac{1}{2} \lambda_1 = \frac{1}{2}\]
+See whether $f(\lambda_2) < F(\lambda_2)$. If yes, stop.
+
 \end{document}
